@@ -1,0 +1,62 @@
+
+
+services:
+  app:
+    build: .
+    image: spring-auth-service:1.0.0
+    container_name: spring-auth-service
+    env_file:
+      - .env.properties
+    ports:
+      - "8040:8040"
+    depends_on:
+      - redis
+    networks:
+      - app-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: spring-auth-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  redis-insight:
+      image: redis/redisinsight:latest
+      ports:
+        - "5540:5540"
+      networks:
+        - app-network
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    env_file:
+      - .env.properties
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+    networks:
+      - app-network
+
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+
+networks:
+  app-network:
+    driver: bridge
+
+
+

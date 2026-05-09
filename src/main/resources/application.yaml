@@ -1,0 +1,66 @@
+
+spring:
+  config:
+    import: optional:file:.env.properties
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST}
+      port: ${SPRING_DATA_REDIS_PORT}
+  flyway:
+    user: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    baseline-on-migrate: true
+    baseline-version: 0
+    baseline-description: "init"
+    url: ${SPRING_DATASOURCE_URL}
+
+  mail:
+    host: smtp.gmail.com
+    port: ${EMAIL_PORT}
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  application:
+    name: spring-auth-service
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST}
+    port: ${SPRING_RABBITMQ_PORT}
+    username: ${SPRING_RABBITMQ_USERNAME}
+    password: ${SPRING_RABBITMQ_PASSWORD}
+
+jwt:
+  expiration: ${JWT_EXPIRATION_MS}
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION_MS}
+
+rabbitmq:
+  user:
+    name: ${QUEUE_NAME}
+    exchange: ${QUEUE_EXCHANGE}
+    routingKey: ${QUEUE_ROUTING_KEY}
+  resetPassword:
+    name: ${RESET_PASSWORD_QUEUE}
+    exchange: ${RESET_PASSWORD_EXCHANGE}
+    routing_key: ${RESET_PASSWORD_ROUTING_KEY}
+server:
+  port: ${SERVER_PORT}
+
